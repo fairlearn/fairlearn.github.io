@@ -607,6 +607,12 @@
 <section id="bug-fixes">
 <h2>Bug fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">#</a></h2>
 <ul class="simple">
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.ZeroOneLoss.html#fairlearn.reductions.ZeroOneLoss" title="fairlearn.reductions.ZeroOneLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">ZeroOneLoss</span></code></a>, <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.AbsoluteLoss.html#fairlearn.reductions.AbsoluteLoss" title="fairlearn.reductions.AbsoluteLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbsoluteLoss</span></code></a>
+and <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.SquareLoss.html#fairlearn.reductions.SquareLoss" title="fairlearn.reductions.SquareLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">SquareLoss</span></code></a> compute the correct loss when
+the labels and the predictions both have an unsigned integer dtype such as
+<code class="code docutils literal notranslate"><span class="pre">np.uint8</span></code>. Previously, <code class="code docutils literal notranslate"><span class="pre">ZeroOneLoss</span></code> returned <code class="code docutils literal notranslate"><span class="pre">255</span></code> instead
+of <code class="code docutils literal notranslate"><span class="pre">1</span></code> for each false positive: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1871">#1871</a> by
+<a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
 <li><p>Restored postprocessing compatibility with the declared Narwhals 1.14.0
 minimum by using its stable dataframe-construction API.</p></li>
 <li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame" title="fairlearn.metrics.MetricFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetricFrame</span></code></a> raises a clear <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code>
