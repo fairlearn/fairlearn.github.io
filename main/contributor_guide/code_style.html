@@ -573,6 +573,37 @@ of <a class="reference external" href="https://fairlearn.org/main/contributor_gu
 breakpoints. Run <code class="docutils literal notranslate"><span class="pre">pre-commit</span> <span class="pre">run</span> <span class="pre">check-toml</span> <span class="pre">--all-files</span></code> and
 <code class="docutils literal notranslate"><span class="pre">pre-commit</span> <span class="pre">run</span> <span class="pre">debug-statements</span> <span class="pre">--all-files</span></code> to check these separately.</p>
 </section>
+<section id="type-checking">
+<h3>Type checking<a class="headerlink" href="#type-checking" title="Link to this heading">#</a></h3>
+<p>We use <code class="docutils literal notranslate"><span class="pre">ty</span></code> for incremental static type checking, separately from Ruff’s linting
+and formatting. From the repository root, install the runtime and typing dependencies
+and run the same check used in CI:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">uv sync --locked --no-default-groups --group typing</span>
+<span class="go">uv run --locked --no-default-groups --group typing ty check</span>
+</pre></div>
+</div>
+<p>The typing group is opt-in. These commands do not install the default development
+groups; use the development setup instructions when you also need tests or documentation.
+uv resolves all groups together, so typing dependencies must remain compatible with
+the documentation group’s <code class="docutils literal notranslate"><span class="pre">pandas&lt;3</span></code> requirement.</p>
+<p>The initial blocking scope contains three already-annotated metrics helpers:
+<code class="docutils literal notranslate"><span class="pre">_annotated_metric_function.py</span></code>, <code class="docutils literal notranslate"><span class="pre">_bootstrap.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">_disaggregated_result.py</span></code>.
+The explicit file selection in <code class="docutils literal notranslate"><span class="pre">[tool.ty.src]</span></code> keeps local and CI checks aligned.
+Imports are still resolved, but a passing check does not mean that the rest of
+Fairlearn, dynamic estimator interfaces, or the public typing contract is verified.
+The language target is the minimum supported Python version, 3.11.</p>
+<p>The checker and pandas stubs are pinned in the typing group and resolved in <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>.
+Refresh them deliberately, rerun the check and affected metrics tests, and investigate
+new diagnostics rather than disabling rules, ignoring unresolved imports, or adding
+blanket suppressions. Static checking uses the locked development dependencies;
+minimum-runtime compatibility remains covered by runtime tests, not by pairing current
+stubs with old pandas.</p>
+<p>Expand the scope one clean slice at a time, with useful annotations and focused runtime
+coverage: grouping and base metrics, then MetricFrame and derived metrics, followed by
+plotting and estimator interfaces. Preserve supported inputs and behavior when improving
+types. Do not publish <code class="docutils literal notranslate"><span class="pre">py.typed</span></code> until the public annotations provide a dependable
+typing contract.</p>
+</section>
 <section id="considerations-for-new-methods">
 <h3>Considerations for new methods<a class="headerlink" href="#considerations-for-new-methods" title="Link to this heading">#</a></h3>
 <p>If you are introducing new estimators to the Fairlearn, you must ensure the
@@ -624,6 +655,7 @@ check the <a class="reference external" href="https://docs.codecov.com/docs/cove
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#github-conventions">Github conventions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-conventions">Code conventions</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linting">Linting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#type-checking">Type checking</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#considerations-for-new-methods">Considerations for new methods</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#test-coverage">Test coverage</a></li>
 </ul>
