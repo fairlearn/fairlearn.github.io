@@ -702,6 +702,68 @@ desired filename.</p>
 </div>
 </section>
 </section>
+<section id="plotting-with-control-features">
+<h2>Plotting with control features<a class="headerlink" href="#plotting-with-control-features" title="Link to this heading">#</a></h2>
+<p>When a <a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame" title="fairlearn.metrics.MetricFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetricFrame</span></code></a> is created with the <code class="code docutils literal notranslate"><span class="pre">control_features</span></code>
+argument, its <a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame.by_group" title="fairlearn.metrics.MetricFrame.by_group"><code class="xref py py-attr docutils literal notranslate"><span class="pre">by_group</span></code></a> property has the control features
+at the top level of its index and the sensitive features below them (see
+<a class="reference internal" href="intersecting_groups.html#assessment-intersecting-groups"><span class="std std-ref">Intersecting Groups</span></a>). Control features are for cases in which
+differences between some groups are expected, and the question is whether the
+metrics still differ between the sensitive groups within each control group.
+In the following example, the sensitive feature is <code class="code docutils literal notranslate"><span class="pre">sex</span></code> and the control
+feature is the age group:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">metric_frame</span> <span class="o">=</span> <span class="n">MetricFrame</span><span class="p">(</span>
+    <span class="n">metrics</span><span class="o">=</span><span class="p">{</span><span class="s2">"selection rate"</span><span class="p">:</span> <span class="n">selection_rate</span><span class="p">,</span> <span class="s2">"accuracy"</span><span class="p">:</span> <span class="n">accuracy_score</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">:</span> <span class="n">count</span><span class="p">},</span>
+    <span class="n">y_true</span><span class="o">=</span><span class="n">y_test</span><span class="p">,</span>
+    <span class="n">y_pred</span><span class="o">=</span><span class="n">y_pred</span><span class="p">,</span>
+    <span class="n">sensitive_features</span><span class="o">=</span><span class="n">sex_test</span><span class="p">,</span>
+    <span class="n">control_features</span><span class="o">=</span><span class="n">age_test</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Since <a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame.by_group" title="fairlearn.metrics.MetricFrame.by_group"><code class="xref py py-attr docutils literal notranslate"><span class="pre">by_group</span></code></a> is still a <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a>, it can
+be plotted as above:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">metric_frame</span><span class="o">.</span><span class="n">by_group</span><span class="p">[[</span><span class="s2">"selection rate"</span><span class="p">,</span> <span class="s2">"accuracy"</span><span class="p">]]</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
+    <span class="n">subplots</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">layout</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+    <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">figsize</span><span class="o">=</span><span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Metrics for each combination of age group and sex"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+<figure class="align-center">
+<img alt="../../_images/sphx_glr_plot_metricframe_control_features_001.png" src="../../_images/sphx_glr_plot_metricframe_control_features_001.png" />
+</figure>
+<p>Every combination of age group and sex is drawn as a separate bar, and nothing
+in the plot shows which bars belong to the same age group. To compare the sensitive
+groups within each control group, use <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.unstack.html#pandas.DataFrame.unstack" title="(in pandas v3.1)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pandas.DataFrame.unstack()</span></code></a> to move the
+sensitive feature from the index to the columns. The bars are then clustered by
+control group:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">metric_frame</span><span class="o">.</span><span class="n">by_group</span><span class="p">[</span><span class="s2">"selection rate"</span><span class="p">]</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"sex"</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
+    <span class="n">rot</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"selection rate"</span><span class="p">,</span>
+    <span class="n">figsize</span><span class="o">=</span><span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Selection rate by sex within each age group"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<figure class="align-center">
+<img alt="../../_images/sphx_glr_plot_metricframe_control_features_002.png" src="../../_images/sphx_glr_plot_metricframe_control_features_002.png" />
+</figure>
+<p>The aggregations of the <a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame" title="fairlearn.metrics.MetricFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetricFrame</span></code></a>, such as
+<a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame.difference" title="fairlearn.metrics.MetricFrame.difference"><code class="xref py py-meth docutils literal notranslate"><span class="pre">difference()</span></code></a>, are also computed within each control group, so
+they return one value per control group instead of a single value. The full
+<a class="reference internal" href="../../auto_examples/plot_metricframe_control_features.html#sphx-glr-auto-examples-plot-metricframe-control-features-py"><span class="std std-ref">Plotting with control features</span></a> example shows
+these values.</p>
+<p>A control feature only splits the data into groups. It does not account for
+the reasons why the groups differ, and the data may reflect historical
+discrimination, so control features should be chosen with care. Also, the more
+control and sensitive groups there are, the fewer people each group has, which
+makes the metrics of each group noisier (see <a class="reference internal" href="confidence_interval_estimation.html#ci-estimation"><span class="std std-ref">Confidence Interval Estimation</span></a>). Including
+<a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.count.html#fairlearn.metrics.count" title="fairlearn.metrics.count"><code class="xref py py-func docutils literal notranslate"><span class="pre">count()</span></code></a> as a metric shows how large each group is.</p>
+</section>
 <section id="plotting-roc-curves-by-sensitive-feature">
 <h2>Plotting ROC curves by sensitive feature<a class="headerlink" href="#plotting-roc-curves-by-sensitive-feature" title="Link to this heading">#</a></h2>
 <p>To assess how well a binary classifier separates the positive and negative
@@ -755,6 +817,7 @@ scores as <code class="code docutils literal notranslate"><span class="pre">y_pr
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#customize-plots-kind">Customize Plots: <code class="code docutils literal notranslate"><span class="pre">kind</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-with-control-features">Plotting with control features</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-roc-curves-by-sensitive-feature">Plotting ROC curves by sensitive feature</a></li>
 </ul>
   </nav></div>
