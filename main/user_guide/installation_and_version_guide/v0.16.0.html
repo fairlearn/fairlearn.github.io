@@ -596,13 +596,20 @@
                   
   <section id="v0-16-0">
 <h1>v0.16.0<a class="headerlink" href="#v0-16-0" title="Link to this heading">#</a></h1>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>v0.16.0 is not yet released. This page reflects changes on the current
-<code class="code docutils literal notranslate"><span class="pre">main</span></code> branch that will eventually be a part of v0.16.0.</p>
-</div>
-<section id="new-features">
-<h2>New features<a class="headerlink" href="#new-features" title="Link to this heading">#</a></h2>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>This release corrects loss calculations and error rate parity constraints
+for unsigned integer inputs and fixes true- and false-positive rate parity
+constraints when control features are supplied. It fixes threshold selection
+at the tolerance boundary in <a class="reference internal" href="../../api_reference/generated/fairlearn.postprocessing.ThresholdOptimizer.html#fairlearn.postprocessing.ThresholdOptimizer" title="fairlearn.postprocessing.ThresholdOptimizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ThresholdOptimizer</span></code></a>
+and aligns bootstrap confidence intervals with their plotted groups.</p>
+<p><strong>Compatibility changes.</strong> Reductions constraints reject missing group values,
+and group ROC plots reject missing sensitive feature values.
+<a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame" title="fairlearn.metrics.MetricFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetricFrame</span></code></a> requires scalar, non-floating values
+for sensitive and control features.
+<a class="reference internal" href="../../api_reference/generated/fairlearn.postprocessing.ThresholdOptimizer.html#fairlearn.postprocessing.ThresholdOptimizer" title="fairlearn.postprocessing.ThresholdOptimizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ThresholdOptimizer</span></code></a> raises a
+<code class="code docutils literal notranslate"><span class="pre">ValueError</span></code> for missing sensitive feature values or groups that were
+absent during fitting.</p>
 </section>
 <section id="bug-fixes">
 <h2>Bug fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">#</a></h2>
@@ -618,8 +625,12 @@ the labels and the predictions both have an unsigned integer dtype such as
 <code class="code docutils literal notranslate"><span class="pre">np.uint8</span></code>. Previously, <code class="code docutils literal notranslate"><span class="pre">ZeroOneLoss</span></code> returned <code class="code docutils literal notranslate"><span class="pre">255</span></code> instead
 of <code class="code docutils literal notranslate"><span class="pre">1</span></code> for each false positive: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1871">#1871</a> by
 <a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.ErrorRateParity.html#fairlearn.reductions.ErrorRateParity" title="fairlearn.reductions.ErrorRateParity"><code class="xref py py-class docutils literal notranslate"><span class="pre">ErrorRateParity</span></code></a> computes the correct
+constraint violations and signed weights for unsigned integer labels:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1859">#1859</a> by <a class="reference external" href="https://github.com/ApacheWang">&#64;ApacheWang</a>.</p></li>
 <li><p>Restored postprocessing compatibility with the declared Narwhals 1.14.0
-minimum by using its stable dataframe-construction API.</p></li>
+minimum by using its stable dataframe-construction API: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1826">#1826</a> by
+<a class="reference external" href="https://github.com/romanlutz">Roman Lutz</a>.</p></li>
 <li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame" title="fairlearn.metrics.MetricFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetricFrame</span></code></a> raises a clear <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code>
 for an empty dataset instead of a numpy
 <code class="code docutils literal notranslate"><span class="pre">need</span> <span class="pre">at</span> <span class="pre">least</span> <span class="pre">one</span> <span class="pre">array</span> <span class="pre">to</span> <span class="pre">stack</span></code> error.
@@ -631,30 +642,30 @@ This avoids pandas 3.1 deprecation warnings without suppressing warnings:
 <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1801">#1801</a> by <a class="reference external" href="https://github.com/nawaaaaaAaar">&#64;nawaaaaaAaar</a>.</p></li>
 <li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.postprocessing.ThresholdOptimizer.html#fairlearn.postprocessing.ThresholdOptimizer" title="fairlearn.postprocessing.ThresholdOptimizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ThresholdOptimizer</span></code></a> with <code class="code docutils literal notranslate"><span class="pre">tol</span></code> no
 longer excludes thresholds whose constraint values are exactly <code class="code docutils literal notranslate"><span class="pre">tol</span></code>
-apart because of floating point error, and now raises a <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code>
-if <code class="code docutils literal notranslate"><span class="pre">tol</span></code> is not <code class="code docutils literal notranslate"><span class="pre">None</span></code> or a non-negative number. Relaxed-constraint
-plots place the legend below the axes instead of covering the curves: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1794">#1794</a> by
+apart because of floating point error. It accepts <code class="code docutils literal notranslate"><span class="pre">None</span></code> or a finite,
+non-negative real number for <code class="code docutils literal notranslate"><span class="pre">tol</span></code> and raises a <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code>
+for invalid values, including booleans. Relaxed-constraint plots place the
+legend below the axes: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1794">#1794</a> by
 <a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
-<li><p>The mitigation techniques in <a class="reference internal" href="../../api_reference/index.html#module-fairlearn.reductions" title="fairlearn.reductions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairlearn.reductions</span></code></a>,
-<a class="reference internal" href="../../api_reference/index.html#module-fairlearn.postprocessing" title="fairlearn.postprocessing"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairlearn.postprocessing</span></code></a> and <a class="reference internal" href="../../api_reference/index.html#module-fairlearn.preprocessing" title="fairlearn.preprocessing"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairlearn.preprocessing</span></code></a> now raise
-a <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code> when <code class="code docutils literal notranslate"><span class="pre">sensitive_features</span></code> or
-<code class="code docutils literal notranslate"><span class="pre">control_features</span></code> contain missing values. Previously, a <code class="code docutils literal notranslate"><span class="pre">None</span></code>
-value was silently left out of the groups used by the reductions
-constraints: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1792">#1792</a> by
+<li><p>Reductions moments, <a class="reference internal" href="../../api_reference/generated/fairlearn.postprocessing.ThresholdOptimizer.html#fairlearn.postprocessing.ThresholdOptimizer" title="fairlearn.postprocessing.ThresholdOptimizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ThresholdOptimizer</span></code></a>,
+and <a class="reference internal" href="../../api_reference/generated/fairlearn.preprocessing.PrototypeRepresentationLearner.html#fairlearn.preprocessing.PrototypeRepresentationLearner" title="fairlearn.preprocessing.PrototypeRepresentationLearner"><code class="xref py py-class docutils literal notranslate"><span class="pre">PrototypeRepresentationLearner</span></code></a> raise
+a <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code> for missing sensitive feature values. Reductions
+moments that accept control features also reject missing control feature
+values: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1792">#1792</a> by
 <a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
-<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.adversarial.AdversarialFairnessRegressor.html#fairlearn.adversarial.AdversarialFairnessRegressor" title="fairlearn.adversarial.AdversarialFairnessRegressor"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdversarialFairnessRegressor</span></code></a> and
-<a class="reference internal" href="../../api_reference/generated/fairlearn.adversarial.AdversarialFairnessRegressor.html#fairlearn.adversarial.AdversarialFairnessRegressor" title="fairlearn.adversarial.AdversarialFairnessRegressor"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdversarialFairnessRegressor</span></code></a> correctly passthrough
-target <code class="code docutils literal notranslate"><span class="pre">y</span></code>, respec., sensitive features <code class="code docutils literal notranslate"><span class="pre">A</span></code> passed to <code class="code docutils literal notranslate"><span class="pre">.fit</span></code> if
-<code class="xref py py-attr docutils literal notranslate"><span class="pre">y_transform</span></code>, respec. <code class="xref py py-attr docutils literal notranslate"><span class="pre">sf_transform</span></code>, is <code class="code docutils literal notranslate"><span class="pre">None</span></code>. They also
-correctly apply the custom scikit learn transformers the user passes in.
-<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1783">#1783</a> by <a class="reference external" href="https://github.com/taharallouche">Tahar Allouche</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.adversarial.AdversarialFairnessClassifier.html#fairlearn.adversarial.AdversarialFairnessClassifier" title="fairlearn.adversarial.AdversarialFairnessClassifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdversarialFairnessClassifier</span></code></a> correctly
+handles pass-through and custom scikit-learn transformers for the target
+and sensitive features. The fix also restores target pass-through in
+<a class="reference internal" href="../../api_reference/generated/fairlearn.adversarial.AdversarialFairnessRegressor.html#fairlearn.adversarial.AdversarialFairnessRegressor" title="fairlearn.adversarial.AdversarialFairnessRegressor"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdversarialFairnessRegressor</span></code></a>: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1783">#1783</a> by
+<a class="reference external" href="https://github.com/taharallouche">Tahar Allouche</a>.</p></li>
 <li><p>Fixed <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.TruePositiveRateParity.html#fairlearn.reductions.TruePositiveRateParity" title="fairlearn.reductions.TruePositiveRateParity"><code class="xref py py-class docutils literal notranslate"><span class="pre">TruePositiveRateParity</span></code></a> and
 <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.FalsePositiveRateParity.html#fairlearn.reductions.FalsePositiveRateParity" title="fairlearn.reductions.FalsePositiveRateParity"><code class="xref py py-class docutils literal notranslate"><span class="pre">FalsePositiveRateParity</span></code></a> with <code class="code docutils literal notranslate"><span class="pre">control_features</span></code>.
 Rows with the other label (<code class="code docutils literal notranslate"><span class="pre">Y=0</span></code> and <code class="code docutils literal notranslate"><span class="pre">Y=1</span></code> respectively) were turned into
 events named <code class="code docutils literal notranslate"><span class="pre">control=&lt;value&gt;,nan</span></code>, so the moments also constrained the rate
 among those rows, and passing a control feature added a false (or true) positive rate
 parity constraint that the user did not ask for: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1747">#1747</a> by <a class="reference external" href="https://github.com/breken-ai">&#64;breken-ai</a>.</p></li>
-<li><p>Bootstrap confidence intervals in <a class="reference internal" href="../../api_reference/generated/fairlearn.metrics._plotter.plot_metric_frame.html#fairlearn.metrics._plotter.plot_metric_frame" title="fairlearn.metrics._plotter.plot_metric_frame"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_metric_frame()</span></code></a>
+<li><p>Bootstrap confidence intervals in
+<a class="reference internal" href="../../api_reference/generated/fairlearn.metrics._plotter.plot_metric_frame.html#fairlearn.metrics._plotter.plot_metric_frame" title="fairlearn.metrics._plotter.plot_metric_frame"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_metric_frame</span></code></a>
 are aligned with the plotted groups when a group is absent from all bootstrap
 samples. Such groups retain their metric values with unavailable intervals:
 <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1787">#1787</a> by <a class="reference external" href="https://github.com/zhechen-cs">Zhe Chen</a>.</p></li>
@@ -663,15 +674,16 @@ samples. Such groups retain their metric values with unavailable intervals:
 them with inferred metric names: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1789">#1789</a> by <a class="reference external" href="https://github.com/zhechen-cs">Zhe Chen</a>.</p></li>
 <li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.plot_model_comparison.html#fairlearn.metrics.plot_model_comparison" title="fairlearn.metrics.plot_model_comparison"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_model_comparison()</span></code></a> accepts omitted
 <code class="code docutils literal notranslate"><span class="pre">sensitive_features</span></code> when both metrics can be evaluated without them.
-Fairness metrics that require sensitive features still reject missing values:
-<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1788">#1788</a> by <a class="reference external" href="https://github.com/zhechen-cs">Zhe Chen</a>.</p></li>
-<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.plot_model_comparison.html#fairlearn.metrics.plot_model_comparison" title="fairlearn.metrics.plot_model_comparison"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_model_comparison()</span></code></a> raises a clear
-<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a> directing users to provide <code class="code docutils literal notranslate"><span class="pre">sensitive_features</span></code>
-when a derived fairness metric needs group data: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1793">#1793</a>.</p></li>
+It raises a <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code> if a derived fairness metric is used without
+sensitive features: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1788">#1788</a> by <a class="reference external" href="https://github.com/zhechen-cs">Zhe Chen</a> and
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1793">#1793</a> by <a class="reference external" href="https://github.com/Vamsi-2581">&#64;Vamsi-2581</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.plot_model_comparison.html#fairlearn.metrics.plot_model_comparison" title="fairlearn.metrics.plot_model_comparison"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_model_comparison()</span></code></a> names <code class="code docutils literal notranslate"><span class="pre">point_labels</span></code>
+and reports its actual type when the argument has an unsupported type:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1781">#1781</a> by <a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
 <li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame.difference" title="fairlearn.metrics.MetricFrame.difference"><code class="xref py py-meth docutils literal notranslate"><span class="pre">difference()</span></code></a> and
 <a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame.ratio" title="fairlearn.metrics.MetricFrame.ratio"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ratio()</span></code></a> with <code class="code docutils literal notranslate"><span class="pre">method=&quot;to_overall&quot;</span></code>
-now set non-scalar metrics to NaN when <code class="code docutils literal notranslate"><span class="pre">errors=&quot;coerce&quot;</span></code>, and raise the
-non-scalar error when <code class="code docutils literal notranslate"><span class="pre">errors=&quot;raise&quot;</span></code>, as with
+now set non-scalar metric results to NaN when <code class="code docutils literal notranslate"><span class="pre">errors=&quot;coerce&quot;</span></code> and
+raise <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code> when <code class="code docutils literal notranslate"><span class="pre">errors=&quot;raise&quot;</span></code>, as with
 <code class="code docutils literal notranslate"><span class="pre">method=&quot;between_groups&quot;</span></code>: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1786">#1786</a> by
 <a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
 <li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.adversarial.AdversarialFairnessRegressor.html#fairlearn.adversarial.AdversarialFairnessRegressor" title="fairlearn.adversarial.AdversarialFairnessRegressor"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdversarialFairnessRegressor</span></code></a> no longer exposes
@@ -682,9 +694,9 @@ state and validates feature counts: <a class="reference external" href="https://
 feature count when <code class="code docutils literal notranslate"><span class="pre">transform</span></code> rejects an input with the wrong number
 of features: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1765">#1765</a> by
 <a class="reference external" href="https://github.com/Ganesh1729-ui">J Ganesh Kumar Reddy</a>.</p></li>
-<li><p>Fixed <code class="code docutils literal notranslate"><span class="pre">solve_linprog</span></code> so that failures reported by SciPy’s linear
-programming solver raise a <code class="code docutils literal notranslate"><span class="pre">RuntimeError</span></code> instead of allowing invalid
-solver output to propagate: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1715">#1715</a> by <a class="reference external" href="https://github.com/romanlutz">Roman Lutz</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.ExponentiatedGradient.html#fairlearn.reductions.ExponentiatedGradient" title="fairlearn.reductions.ExponentiatedGradient"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExponentiatedGradient</span></code></a> raises a
+<code class="code docutils literal notranslate"><span class="pre">RuntimeError</span></code> when SciPy’s linear programming solver reports a
+failure: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1715">#1715</a> by <a class="reference external" href="https://github.com/romanlutz">Roman Lutz</a>.</p></li>
 <li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.plot_roc_curve_by_group.html#fairlearn.metrics.plot_roc_curve_by_group" title="fairlearn.metrics.plot_roc_curve_by_group"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_roc_curve_by_group()</span></code></a> now raises a
 <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code> naming the offending feature when a sensitive feature
 contains missing values, consistent with
@@ -705,6 +717,19 @@ during <code class="code docutils literal notranslate"><span class="pre">fit</sp
 Zhang et al. (2018) with
 <a class="reference internal" href="../../api_reference/generated/fairlearn.adversarial.AdversarialFairnessClassifier.html#fairlearn.adversarial.AdversarialFairnessClassifier" title="fairlearn.adversarial.AdversarialFairnessClassifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdversarialFairnessClassifier</span></code></a>: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1833">#1833</a> by
 <a class="reference external" href="https://github.com/quinnarnold">quinnarnold</a>.</p></li>
+<li><p>Added a guide and gallery example for plotting
+<a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame" title="fairlearn.metrics.MetricFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetricFrame</span></code></a> results with control features:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1807">#1807</a> by <a class="reference external" href="https://github.com/Sonica-B">Shreya Boyane</a>.</p></li>
+<li><p>Expanded the guidance on identifying stakeholders in fairness assessments:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1723">#1723</a> by <a class="reference external" href="https://github.com/quinnarnold">Quinn Arnold</a>.</p></li>
+<li><p>Documented how reductions moments serve as objectives or constraints and
+how <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.ExponentiatedGradient.html#fairlearn.reductions.ExponentiatedGradient" title="fairlearn.reductions.ExponentiatedGradient"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExponentiatedGradient</span></code></a> randomizes
+predictions: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1717">#1717</a> by
+<a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a> and <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1795">#1795</a> by
+<a class="reference external" href="https://github.com/romanlutz">Roman Lutz</a>.</p></li>
+<li><p>Added <code class="code docutils literal notranslate"><span class="pre">/stable/</span></code> documentation links that redirect to the latest
+release’s documentation while preserving page paths: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1770">#1770</a> by
+<a class="reference external" href="https://github.com/BALOGUN-DAVID">BALOGUN DAVID TAIWO</a>.</p></li>
 <li><p>Corrected the default <code class="code docutils literal notranslate"><span class="pre">pos_label</span></code> descriptions for
 <a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.true_positive_rate.html#fairlearn.metrics.true_positive_rate" title="fairlearn.metrics.true_positive_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">true_positive_rate()</span></code></a>, <a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.true_negative_rate.html#fairlearn.metrics.true_negative_rate" title="fairlearn.metrics.true_negative_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">true_negative_rate()</span></code></a>,
 <a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.false_positive_rate.html#fairlearn.metrics.false_positive_rate" title="fairlearn.metrics.false_positive_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">false_positive_rate()</span></code></a>, and <a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.false_negative_rate.html#fairlearn.metrics.false_negative_rate" title="fairlearn.metrics.false_negative_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">false_negative_rate()</span></code></a>:
@@ -736,7 +761,8 @@ new <code class="code docutils literal notranslate"><span class="pre">classes_</
 <li><p>Standardized development environments on <code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> and <code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code>,
 with tests, docs, and tooling dependency groups and a committed development
 lockfile. Minimum, latest, minimal-installation, and nightly compatibility
-tests continue to resolve dependencies independently.</p></li>
+tests continue to resolve dependencies independently: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1826">#1826</a> by
+<a class="reference external" href="https://github.com/romanlutz">Roman Lutz</a>.</p></li>
 <li><p>Added validation and documentation requiring scalar, non-floating entries for
 <a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame" title="fairlearn.metrics.MetricFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetricFrame</span></code></a> sensitive and control features:
 <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1550">#1550</a> by <a class="reference external" href="https://github.com/Mariamhaji">MariamH</a>.</p></li>
@@ -789,7 +815,7 @@ the released version are caught early: <a class="reference external" href="https
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bug-fixes">Bug fixes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation">Documentation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-improvements">Other improvements</a></li>
