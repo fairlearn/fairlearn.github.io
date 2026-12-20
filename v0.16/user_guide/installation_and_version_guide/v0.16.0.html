@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>v0.16.0 &#8212; Fairlearn 0.16.0.dev0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyterlite_sphinx.css?v=f676e775" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/hide_links.css?v=81b1ad43" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=b01019a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=66b0faf7"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=97f0b27d"></script>
+    <script src="../../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/installation_and_version_guide/v0.16.0';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://fairlearn.org/main/_static/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/fairlearn-favicon.ico"/>
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="v0.2.0" href="v0.2.0.html" />
+    <link rel="prev" title="v0.15.0" href="v0.15.0.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+     
+  
+
+<a class="navbar-brand logo" href="https://fairlearn.org">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/fairlearn_full_color_lightmode.svg" class="logo__image only-light" alt="Fairlearn 0.16.0.dev0 documentation - Home"/>
+    <img src="../../_static/fairlearn_full_color_darkmode.svg" class="logo__image only-dark pst-js-only" alt="Fairlearn 0.16.0.dev0 documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Get Started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference/index.html">
+    API Docs
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example Notebooks
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contributor_guide/index.html">
+    Contributor Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../faq.html">
+    FAQ
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../about/index.html">
+    About Us
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://forms.gle/U3wdiNAPeQWgenKh8">
+    Survey
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/fairlearn/fairlearn" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://www.linkedin.com/company/fairlearn/" title="LinkedIn" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-linkedin fa-lg" aria-hidden="true"></i><span class="visually-hidden">LinkedIn</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://stackoverflow.com/questions/tagged/fairlearn" title="StackOverflow" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-stack-overflow fa-lg" aria-hidden="true"></i><span class="visually-hidden">StackOverflow</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://discord.gg/R22yCfgsRn" title="Discord" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-discord fa-lg" aria-hidden="true"></i><span class="visually-hidden">Discord</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Get Started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api_reference/index.html">
+    API Docs
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example Notebooks
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contributor_guide/index.html">
+    Contributor Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../faq.html">
+    FAQ
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../about/index.html">
+    About Us
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://forms.gle/U3wdiNAPeQWgenKh8">
+    Survey
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/fairlearn/fairlearn" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://www.linkedin.com/company/fairlearn/" title="LinkedIn" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-linkedin fa-lg" aria-hidden="true"></i><span class="visually-hidden">LinkedIn</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://stackoverflow.com/questions/tagged/fairlearn" title="StackOverflow" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-stack-overflow fa-lg" aria-hidden="true"></i><span class="visually-hidden">StackOverflow</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://discord.gg/R22yCfgsRn" title="Discord" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-discord fa-lg" aria-hidden="true"></i><span class="visually-hidden">Discord</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../fairness_in_machine_learning.html">Fairness in Machine Learning</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../assessment/index.html">Assessment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../assessment/perform_fairness_assessment.html">Performing a Fairness Assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../assessment/common_fairness_metrics.html">Common fairness metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../assessment/custom_fairness_metrics.html">Defining custom fairness metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../assessment/intersecting_groups.html">Intersecting Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../assessment/confidence_interval_estimation.html">Confidence Interval Estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../assessment/advanced_metricframe.html">Advanced Usage of MetricFrame</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../assessment/plotting.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../assessment/saving_loading_metricframe.html">Saving and loading MetricFrame</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../mitigation/index.html">Mitigations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../mitigation/preprocessing.html">Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitigation/postprocessing.html">Postprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitigation/reductions.html">Reductions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mitigation/adversarial.html">Adversarial Mitigation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../datasets/index.html">Datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../datasets/adult_data.html">Adult Census Dataset</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/acs_income.html">ACSIncome</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/boston_housing_data.html">Revisiting the Boston Housing Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/diabetes_hospital_data.html">Diabetes 130-Hospitals Dataset</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Installation and version guide</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="installation_guide.html">Installation Guide</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="version_guide.html">Version guide</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="v0.1.html">v0.1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.10.0.html">v0.10.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.11.0.html">v0.11.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.12.0.html">v0.12.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.13.0.html">v0.13.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.14.0.html">v0.14.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.15.0.html">v0.15.0</a></li>
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">v0.16.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.2.0.html">v0.2.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.3.0.html">v0.3.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.4.0.html">v0.4.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.4.1.html">v0.4.1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.4.2.html">v0.4.2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.4.3.html">v0.4.3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.4.4.html">v0.4.4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.4.5.html">v0.4.5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.4.6.html">v0.4.6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.5.0.html">v0.5.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.6.0.html">v0.6.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.6.1.html">v0.6.1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.6.2.html">v0.6.2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.7.0.html">v0.7.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.8.0.html">v0.8.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="v0.9.0.html">v0.9.0</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../further_resources.html">Further Resources</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">User Guide</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Installation and version guide</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="version_guide.html" class="nav-link">Version guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">v0.16.0</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="v0-16-0">
+<h1>v0.16.0<a class="headerlink" href="#v0-16-0" title="Link to this heading">#</a></h1>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>This release corrects loss calculations and error rate parity constraints
+for unsigned integer inputs and fixes true- and false-positive rate parity
+constraints when control features are supplied. It fixes threshold selection
+at the tolerance boundary in <a class="reference internal" href="../../api_reference/generated/fairlearn.postprocessing.ThresholdOptimizer.html#fairlearn.postprocessing.ThresholdOptimizer" title="fairlearn.postprocessing.ThresholdOptimizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ThresholdOptimizer</span></code></a>
+and aligns bootstrap confidence intervals with their plotted groups.</p>
+<p><strong>Compatibility changes.</strong> Reductions constraints reject missing group values,
+and group ROC plots reject missing sensitive feature values.
+<a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame" title="fairlearn.metrics.MetricFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetricFrame</span></code></a> requires scalar, non-floating values
+for sensitive and control features.
+<a class="reference internal" href="../../api_reference/generated/fairlearn.postprocessing.ThresholdOptimizer.html#fairlearn.postprocessing.ThresholdOptimizer" title="fairlearn.postprocessing.ThresholdOptimizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ThresholdOptimizer</span></code></a> raises a
+<code class="code docutils literal notranslate"><span class="pre">ValueError</span></code> for missing sensitive feature values or groups that were
+absent during fitting.</p>
+</section>
+<section id="bug-fixes">
+<h2>Bug fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.ErrorRate.html#fairlearn.reductions.ErrorRate" title="fairlearn.reductions.ErrorRate"><code class="xref py py-class docutils literal notranslate"><span class="pre">ErrorRate</span></code></a> computes the correct error when
+the labels and the predictions both have an unsigned integer dtype such as
+<code class="code docutils literal notranslate"><span class="pre">np.uint8</span></code>. Previously, each false positive was wrapped around to
+<code class="code docutils literal notranslate"><span class="pre">255</span></code> and counted as a false negative: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1868">#1868</a> by
+<a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.ZeroOneLoss.html#fairlearn.reductions.ZeroOneLoss" title="fairlearn.reductions.ZeroOneLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">ZeroOneLoss</span></code></a>, <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.AbsoluteLoss.html#fairlearn.reductions.AbsoluteLoss" title="fairlearn.reductions.AbsoluteLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbsoluteLoss</span></code></a>
+and <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.SquareLoss.html#fairlearn.reductions.SquareLoss" title="fairlearn.reductions.SquareLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">SquareLoss</span></code></a> compute the correct loss when
+the labels and the predictions both have an unsigned integer dtype such as
+<code class="code docutils literal notranslate"><span class="pre">np.uint8</span></code>. Previously, <code class="code docutils literal notranslate"><span class="pre">ZeroOneLoss</span></code> returned <code class="code docutils literal notranslate"><span class="pre">255</span></code> instead
+of <code class="code docutils literal notranslate"><span class="pre">1</span></code> for each false positive: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1871">#1871</a> by
+<a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.ErrorRateParity.html#fairlearn.reductions.ErrorRateParity" title="fairlearn.reductions.ErrorRateParity"><code class="xref py py-class docutils literal notranslate"><span class="pre">ErrorRateParity</span></code></a> computes the correct
+constraint violations and signed weights for unsigned integer labels:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1859">#1859</a> by <a class="reference external" href="https://github.com/ApacheWang">&#64;ApacheWang</a>.</p></li>
+<li><p>Restored postprocessing compatibility with the declared Narwhals 1.14.0
+minimum by using its stable dataframe-construction API: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1826">#1826</a> by
+<a class="reference external" href="https://github.com/romanlutz">Roman Lutz</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame" title="fairlearn.metrics.MetricFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetricFrame</span></code></a> raises a clear <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code>
+for an empty dataset instead of a numpy
+<code class="code docutils literal notranslate"><span class="pre">need</span> <span class="pre">at</span> <span class="pre">least</span> <span class="pre">one</span> <span class="pre">array</span> <span class="pre">to</span> <span class="pre">stack</span></code> error.
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1822">#1822</a> by <a class="reference external" href="https://github.com/lidongze1002">Dongze Li</a>.</p></li>
+<li><p>Reduction constraint bases and <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.ExponentiatedGradient.html#fairlearn.reductions.ExponentiatedGradient" title="fairlearn.reductions.ExponentiatedGradient"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExponentiatedGradient</span></code></a>
+use <code class="code docutils literal notranslate"><span class="pre">Series.loc</span></code> when adding new entries instead of scalar-only
+<code class="code docutils literal notranslate"><span class="pre">Series.at</span></code>, and boolean basis flags are initialized with boolean dtype.
+This avoids pandas 3.1 deprecation warnings without suppressing warnings:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1801">#1801</a> by <a class="reference external" href="https://github.com/nawaaaaaAaar">&#64;nawaaaaaAaar</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.postprocessing.ThresholdOptimizer.html#fairlearn.postprocessing.ThresholdOptimizer" title="fairlearn.postprocessing.ThresholdOptimizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ThresholdOptimizer</span></code></a> with <code class="code docutils literal notranslate"><span class="pre">tol</span></code> no
+longer excludes thresholds whose constraint values are exactly <code class="code docutils literal notranslate"><span class="pre">tol</span></code>
+apart because of floating point error. It accepts <code class="code docutils literal notranslate"><span class="pre">None</span></code> or a finite,
+non-negative real number for <code class="code docutils literal notranslate"><span class="pre">tol</span></code> and raises a <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code>
+for invalid values, including booleans. Relaxed-constraint plots place the
+legend below the axes: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1794">#1794</a> by
+<a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
+<li><p>Reductions moments, <a class="reference internal" href="../../api_reference/generated/fairlearn.postprocessing.ThresholdOptimizer.html#fairlearn.postprocessing.ThresholdOptimizer" title="fairlearn.postprocessing.ThresholdOptimizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ThresholdOptimizer</span></code></a>,
+and <a class="reference internal" href="../../api_reference/generated/fairlearn.preprocessing.PrototypeRepresentationLearner.html#fairlearn.preprocessing.PrototypeRepresentationLearner" title="fairlearn.preprocessing.PrototypeRepresentationLearner"><code class="xref py py-class docutils literal notranslate"><span class="pre">PrototypeRepresentationLearner</span></code></a> raise
+a <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code> for missing sensitive feature values. Reductions
+moments that accept control features also reject missing control feature
+values: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1792">#1792</a> by
+<a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.adversarial.AdversarialFairnessClassifier.html#fairlearn.adversarial.AdversarialFairnessClassifier" title="fairlearn.adversarial.AdversarialFairnessClassifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdversarialFairnessClassifier</span></code></a> correctly
+handles pass-through and custom scikit-learn transformers for the target
+and sensitive features. The fix also restores target pass-through in
+<a class="reference internal" href="../../api_reference/generated/fairlearn.adversarial.AdversarialFairnessRegressor.html#fairlearn.adversarial.AdversarialFairnessRegressor" title="fairlearn.adversarial.AdversarialFairnessRegressor"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdversarialFairnessRegressor</span></code></a>: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1783">#1783</a> by
+<a class="reference external" href="https://github.com/taharallouche">Tahar Allouche</a>.</p></li>
+<li><p>Fixed <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.TruePositiveRateParity.html#fairlearn.reductions.TruePositiveRateParity" title="fairlearn.reductions.TruePositiveRateParity"><code class="xref py py-class docutils literal notranslate"><span class="pre">TruePositiveRateParity</span></code></a> and
+<a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.FalsePositiveRateParity.html#fairlearn.reductions.FalsePositiveRateParity" title="fairlearn.reductions.FalsePositiveRateParity"><code class="xref py py-class docutils literal notranslate"><span class="pre">FalsePositiveRateParity</span></code></a> with <code class="code docutils literal notranslate"><span class="pre">control_features</span></code>.
+Rows with the other label (<code class="code docutils literal notranslate"><span class="pre">Y=0</span></code> and <code class="code docutils literal notranslate"><span class="pre">Y=1</span></code> respectively) were turned into
+events named <code class="code docutils literal notranslate"><span class="pre">control=&lt;value&gt;,nan</span></code>, so the moments also constrained the rate
+among those rows, and passing a control feature added a false (or true) positive rate
+parity constraint that the user did not ask for: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1747">#1747</a> by <a class="reference external" href="https://github.com/breken-ai">&#64;breken-ai</a>.</p></li>
+<li><p>Bootstrap confidence intervals in
+<a class="reference internal" href="../../api_reference/generated/fairlearn.metrics._plotter.plot_metric_frame.html#fairlearn.metrics._plotter.plot_metric_frame" title="fairlearn.metrics._plotter.plot_metric_frame"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_metric_frame</span></code></a>
+are aligned with the plotted groups when a group is absent from all bootstrap
+samples. Such groups retain their metric values with unavailable intervals:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1787">#1787</a> by <a class="reference external" href="https://github.com/zhechen-cs">Zhe Chen</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.plot_model_comparison.html#fairlearn.metrics.plot_model_comparison" title="fairlearn.metrics.plot_model_comparison"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_model_comparison()</span></code></a> respects
+<code class="code docutils literal notranslate"><span class="pre">axis_labels=False</span></code>, preserving existing axis labels instead of replacing
+them with inferred metric names: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1789">#1789</a> by <a class="reference external" href="https://github.com/zhechen-cs">Zhe Chen</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.plot_model_comparison.html#fairlearn.metrics.plot_model_comparison" title="fairlearn.metrics.plot_model_comparison"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_model_comparison()</span></code></a> accepts omitted
+<code class="code docutils literal notranslate"><span class="pre">sensitive_features</span></code> when both metrics can be evaluated without them.
+It raises a <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code> if a derived fairness metric is used without
+sensitive features: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1788">#1788</a> by <a class="reference external" href="https://github.com/zhechen-cs">Zhe Chen</a> and
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1793">#1793</a> by <a class="reference external" href="https://github.com/Vamsi-2581">&#64;Vamsi-2581</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.plot_model_comparison.html#fairlearn.metrics.plot_model_comparison" title="fairlearn.metrics.plot_model_comparison"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_model_comparison()</span></code></a> names <code class="code docutils literal notranslate"><span class="pre">point_labels</span></code>
+and reports its actual type when the argument has an unsupported type:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1781">#1781</a> by <a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame.difference" title="fairlearn.metrics.MetricFrame.difference"><code class="xref py py-meth docutils literal notranslate"><span class="pre">difference()</span></code></a> and
+<a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame.ratio" title="fairlearn.metrics.MetricFrame.ratio"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ratio()</span></code></a> with <code class="code docutils literal notranslate"><span class="pre">method=&quot;to_overall&quot;</span></code>
+now set non-scalar metric results to NaN when <code class="code docutils literal notranslate"><span class="pre">errors=&quot;coerce&quot;</span></code> and
+raise <code class="code docutils literal notranslate"><span class="pre">ValueError</span></code> when <code class="code docutils literal notranslate"><span class="pre">errors=&quot;raise&quot;</span></code>, as with
+<code class="code docutils literal notranslate"><span class="pre">method=&quot;between_groups&quot;</span></code>: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1786">#1786</a> by
+<a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.adversarial.AdversarialFairnessRegressor.html#fairlearn.adversarial.AdversarialFairnessRegressor" title="fairlearn.adversarial.AdversarialFairnessRegressor"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdversarialFairnessRegressor</span></code></a> no longer exposes
+the classification-only <code class="code docutils literal notranslate"><span class="pre">classes_</span></code> attribute. Regression callbacks
+receive <code class="code docutils literal notranslate"><span class="pre">pos_label=None</span></code>, and incremental fitting preserves fitted
+state and validates feature counts: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1769">#1769</a> by <a class="reference external" href="https://github.com/kocaemre">Emre K.</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.preprocessing.CorrelationRemover.html#fairlearn.preprocessing.CorrelationRemover" title="fairlearn.preprocessing.CorrelationRemover"><code class="xref py py-class docutils literal notranslate"><span class="pre">CorrelationRemover</span></code></a> preserves its fitted
+feature count when <code class="code docutils literal notranslate"><span class="pre">transform</span></code> rejects an input with the wrong number
+of features: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1765">#1765</a> by
+<a class="reference external" href="https://github.com/Ganesh1729-ui">J Ganesh Kumar Reddy</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.ExponentiatedGradient.html#fairlearn.reductions.ExponentiatedGradient" title="fairlearn.reductions.ExponentiatedGradient"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExponentiatedGradient</span></code></a> raises a
+<code class="code docutils literal notranslate"><span class="pre">RuntimeError</span></code> when SciPy’s linear programming solver reports a
+failure: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1715">#1715</a> by <a class="reference external" href="https://github.com/romanlutz">Roman Lutz</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.plot_roc_curve_by_group.html#fairlearn.metrics.plot_roc_curve_by_group" title="fairlearn.metrics.plot_roc_curve_by_group"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_roc_curve_by_group()</span></code></a> now raises a
+<code class="code docutils literal notranslate"><span class="pre">ValueError</span></code> naming the offending feature when a sensitive feature
+contains missing values, consistent with
+<a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame" title="fairlearn.metrics.MetricFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetricFrame</span></code></a>. Previously, rows with missing
+sensitive feature values were included in the overall curve but omitted
+from per-group curves. Remove or replace missing values before plotting:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1729">#1729</a> by <a class="reference external" href="https://github.com/aiedwardyi">Edward Yi</a>.</p></li>
+<li><p><a class="reference internal" href="../../api_reference/generated/fairlearn.postprocessing.ThresholdOptimizer.html#fairlearn.postprocessing.ThresholdOptimizer" title="fairlearn.postprocessing.ThresholdOptimizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ThresholdOptimizer</span></code></a> now raises a
+<code class="code docutils literal notranslate"><span class="pre">ValueError</span></code> in <code class="code docutils literal notranslate"><span class="pre">predict</span></code> when a sensitive feature value was not seen
+during <code class="code docutils literal notranslate"><span class="pre">fit</span></code>. Previously every row of such a group was silently predicted as 0:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1743">#1743</a> by <a class="reference external" href="https://github.com/raashish1601">Raashish Aggarwal</a>.</p></li>
+</ul>
+</section>
+<section id="documentation">
+<h2>Documentation<a class="headerlink" href="#documentation" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Added a gallery example that reproduces the toy experiment from
+Zhang et al. (2018) with
+<a class="reference internal" href="../../api_reference/generated/fairlearn.adversarial.AdversarialFairnessClassifier.html#fairlearn.adversarial.AdversarialFairnessClassifier" title="fairlearn.adversarial.AdversarialFairnessClassifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdversarialFairnessClassifier</span></code></a>: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1833">#1833</a> by
+<a class="reference external" href="https://github.com/quinnarnold">quinnarnold</a>.</p></li>
+<li><p>Added a guide and gallery example for plotting
+<a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame" title="fairlearn.metrics.MetricFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetricFrame</span></code></a> results with control features:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1807">#1807</a> by <a class="reference external" href="https://github.com/Sonica-B">Shreya Boyane</a>.</p></li>
+<li><p>Expanded the guidance on identifying stakeholders in fairness assessments:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1723">#1723</a> by <a class="reference external" href="https://github.com/quinnarnold">Quinn Arnold</a>.</p></li>
+<li><p>Documented how reductions moments serve as objectives or constraints and
+how <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.ExponentiatedGradient.html#fairlearn.reductions.ExponentiatedGradient" title="fairlearn.reductions.ExponentiatedGradient"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExponentiatedGradient</span></code></a> randomizes
+predictions: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1717">#1717</a> by
+<a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a> and <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1795">#1795</a> by
+<a class="reference external" href="https://github.com/romanlutz">Roman Lutz</a>.</p></li>
+<li><p>Added <code class="code docutils literal notranslate"><span class="pre">/stable/</span></code> documentation links that redirect to the latest
+release’s documentation while preserving page paths: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1770">#1770</a> by
+<a class="reference external" href="https://github.com/BALOGUN-DAVID">BALOGUN DAVID TAIWO</a>.</p></li>
+<li><p>Corrected the default <code class="code docutils literal notranslate"><span class="pre">pos_label</span></code> descriptions for
+<a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.true_positive_rate.html#fairlearn.metrics.true_positive_rate" title="fairlearn.metrics.true_positive_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">true_positive_rate()</span></code></a>, <a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.true_negative_rate.html#fairlearn.metrics.true_negative_rate" title="fairlearn.metrics.true_negative_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">true_negative_rate()</span></code></a>,
+<a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.false_positive_rate.html#fairlearn.metrics.false_positive_rate" title="fairlearn.metrics.false_positive_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">false_positive_rate()</span></code></a>, and <a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.false_negative_rate.html#fairlearn.metrics.false_negative_rate" title="fairlearn.metrics.false_negative_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">false_negative_rate()</span></code></a>:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1763">#1763</a> by <a class="reference external" href="https://github.com/Ganesh1729-ui">&#64;Ganesh1729-ui</a>.</p></li>
+<li><p>Added <code class="code docutils literal notranslate"><span class="pre">versionadded</span></code> directives to the reductions moment classes
+(<a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.Moment.html#fairlearn.reductions.Moment" title="fairlearn.reductions.Moment"><code class="xref py py-class docutils literal notranslate"><span class="pre">Moment</span></code></a>, <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.DemographicParity.html#fairlearn.reductions.DemographicParity" title="fairlearn.reductions.DemographicParity"><code class="xref py py-class docutils literal notranslate"><span class="pre">DemographicParity</span></code></a>,
+<a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.EqualizedOdds.html#fairlearn.reductions.EqualizedOdds" title="fairlearn.reductions.EqualizedOdds"><code class="xref py py-class docutils literal notranslate"><span class="pre">EqualizedOdds</span></code></a>, <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.UtilityParity.html#fairlearn.reductions.UtilityParity" title="fairlearn.reductions.UtilityParity"><code class="xref py py-class docutils literal notranslate"><span class="pre">UtilityParity</span></code></a>,
+<a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.TruePositiveRateParity.html#fairlearn.reductions.TruePositiveRateParity" title="fairlearn.reductions.TruePositiveRateParity"><code class="xref py py-class docutils literal notranslate"><span class="pre">TruePositiveRateParity</span></code></a>,
+<a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.FalsePositiveRateParity.html#fairlearn.reductions.FalsePositiveRateParity" title="fairlearn.reductions.FalsePositiveRateParity"><code class="xref py py-class docutils literal notranslate"><span class="pre">FalsePositiveRateParity</span></code></a>,
+<a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.ErrorRateParity.html#fairlearn.reductions.ErrorRateParity" title="fairlearn.reductions.ErrorRateParity"><code class="xref py py-class docutils literal notranslate"><span class="pre">ErrorRateParity</span></code></a>, <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.ErrorRate.html#fairlearn.reductions.ErrorRate" title="fairlearn.reductions.ErrorRate"><code class="xref py py-class docutils literal notranslate"><span class="pre">ErrorRate</span></code></a>,
+<a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.BoundedGroupLoss.html#fairlearn.reductions.BoundedGroupLoss" title="fairlearn.reductions.BoundedGroupLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">BoundedGroupLoss</span></code></a>, and the loss helpers), documenting
+when each entered the public API (v0.3.0, v0.5.0, and v0.13.0 for
+<a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.MeanLoss.html#fairlearn.reductions.MeanLoss" title="fairlearn.reductions.MeanLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeanLoss</span></code></a>): <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1767">#1767</a> by
+<a class="reference external" href="https://github.com/amhanesipeace">Peace Amhanesi</a>.</p></li>
+<li><p>Added a <code class="code docutils literal notranslate"><span class="pre">versionchanged</span></code> directive to the
+<a class="reference internal" href="../../api_reference/generated/fairlearn.adversarial.AdversarialFairnessClassifier.html#fairlearn.adversarial.AdversarialFairnessClassifier" title="fairlearn.adversarial.AdversarialFairnessClassifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdversarialFairnessClassifier</span></code></a> API reference,
+documenting the v0.11.0 <code class="code docutils literal notranslate"><span class="pre">scikit-learn</span></code> compatibility overhaul and the
+new <code class="code docutils literal notranslate"><span class="pre">classes_</span></code> attribute: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1767">#1767</a> by
+<a class="reference external" href="https://github.com/amhanesipeace">Peace Amhanesi</a>.</p></li>
+<li><p>Documented the parameters and return values of <code class="code docutils literal notranslate"><span class="pre">gamma</span></code>, <code class="code docutils literal notranslate"><span class="pre">bound</span></code>,
+<code class="code docutils literal notranslate"><span class="pre">project_lambda</span></code>, and <code class="code docutils literal notranslate"><span class="pre">signed_weights</span></code> on
+<a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.Moment.html#fairlearn.reductions.Moment" title="fairlearn.reductions.Moment"><code class="xref py py-class docutils literal notranslate"><span class="pre">Moment</span></code></a>: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1751">#1751</a> by
+<a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
+</ul>
+</section>
+<section id="other-improvements">
+<h2>Other improvements<a class="headerlink" href="#other-improvements" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Added incremental <code class="code docutils literal notranslate"><span class="pre">ty</span></code> type checking for three annotated metrics helpers,
+with an opt-in typing dependency group and a blocking CI check. The initial
+scope does not claim a complete public typing contract.</p></li>
+<li><p>Standardized development environments on <code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> and <code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code>,
+with tests, docs, and tooling dependency groups and a committed development
+lockfile. Minimum, latest, minimal-installation, and nightly compatibility
+tests continue to resolve dependencies independently: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1826">#1826</a> by
+<a class="reference external" href="https://github.com/romanlutz">Roman Lutz</a>.</p></li>
+<li><p>Added validation and documentation requiring scalar, non-floating entries for
+<a class="reference internal" href="../../api_reference/generated/fairlearn.metrics.MetricFrame.html#fairlearn.metrics.MetricFrame" title="fairlearn.metrics.MetricFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetricFrame</span></code></a> sensitive and control features:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1550">#1550</a> by <a class="reference external" href="https://github.com/Mariamhaji">MariamH</a>.</p></li>
+<li><p>Made <code class="code docutils literal notranslate"><span class="pre">BackendEngine</span></code> in the adversarial module an abstract base class
+with abstract <code class="code docutils literal notranslate"><span class="pre">evaluate</span></code>, <code class="code docutils literal notranslate"><span class="pre">train_step</span></code>, <code class="code docutils literal notranslate"><span class="pre">get_optimizer</span></code> and
+<code class="code docutils literal notranslate"><span class="pre">get_model</span></code> methods: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1775">#1775</a> by
+<a class="reference external" href="https://github.com/Venius24">Venius24</a>.</p></li>
+<li><p>Moved the macOS jobs in the GitHub workflows from the retired <code class="code docutils literal notranslate"><span class="pre">macOS-14</span></code>
+runner to <code class="code docutils literal notranslate"><span class="pre">macos-15</span></code>: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1811">#1811</a> by
+<a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
+<li><p>Sped up <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.BoundedGroupLoss.html#fairlearn.reductions.BoundedGroupLoss" title="fairlearn.reductions.BoundedGroupLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">BoundedGroupLoss</span></code></a> and
+<a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.MeanLoss.html#fairlearn.reductions.MeanLoss" title="fairlearn.reductions.MeanLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeanLoss</span></code></a> in
+<a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.ExponentiatedGradient.html#fairlearn.reductions.ExponentiatedGradient" title="fairlearn.reductions.ExponentiatedGradient"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExponentiatedGradient</span></code></a> and
+<a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.GridSearch.html#fairlearn.reductions.GridSearch" title="fairlearn.reductions.GridSearch"><code class="xref py py-class docutils literal notranslate"><span class="pre">GridSearch</span></code></a> by computing the signed weights
+with <code class="code docutils literal notranslate"><span class="pre">Series.map</span></code> instead of a row-wise <code class="code docutils literal notranslate"><span class="pre">DataFrame.apply</span></code>:
+<a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1814">#1814</a> by <a class="reference external" href="https://github.com/furqan-khan07">Furqan Khan</a>.</p></li>
+<li><p>Augmented <a class="reference internal" href="../../api_reference/generated/fairlearn.reductions.ExponentiatedGradient.html#fairlearn.reductions.ExponentiatedGradient" title="fairlearn.reductions.ExponentiatedGradient"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExponentiatedGradient</span></code></a> smoke and
+consistency tests to independently verify disparity and error using
+<a class="reference internal" href="../../api_reference/index.html#module-fairlearn.metrics" title="fairlearn.metrics"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fairlearn.metrics</span></code></a> rather than relying solely on <code class="code docutils literal notranslate"><span class="pre">Moment.gamma</span></code>
+self-validation, and added a fixed-seed randomized <code class="code docutils literal notranslate"><span class="pre">predict</span></code>
+convergence test: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1836">#1836</a> by <a class="reference external" href="https://github.com/TobisawaMisakii">&#64;TobisawaMisakii</a>.</p></li>
+<li><p>Added a nightly workflow that runs the test suite of the latest release on
+PyPI against the newest versions of its dependencies, so that breakages in
+the released version are caught early: <a class="reference external" href="https://github.com/fairlearn/fairlearn/pull/1809">#1809</a> by
+<a class="reference external" href="https://github.com/SpiliosDimakopoulos">Spilios Dimakopoulos</a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bug-fixes">Bug fixes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation">Documentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-improvements">Other improvements</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item"><div class="edit-example-link">
+    
+</div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2018 - 2026, Fairlearn contributors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
