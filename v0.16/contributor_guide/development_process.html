@@ -585,8 +585,8 @@ from the repository root:</p>
 </pre></div></div><p>This creates a project-local <code class="code docutils literal notranslate"><span class="pre">.venv</span></code>, installs Fairlearn in editable mode, and
 installs all development dependencies, including documentation dependencies. The
 checked-in <code class="code docutils literal notranslate"><span class="pre">.python-version</span></code> selects Python 3.13 by default; use
-<code class="code docutils literal notranslate"><span class="pre">--python</span> <span class="pre">3.11</span></code> (or another supported version) on both <code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> and
-<code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> to override it. Alternatively, set <code class="code docutils literal notranslate"><span class="pre">UV_PYTHON=3.11</span></code> for both commands.
+<code class="code docutils literal notranslate"><span class="pre">--python</span> <span class="pre">3.12</span></code> (or another supported version) on both <code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> and
+<code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> to override it. Alternatively, set <code class="code docutils literal notranslate"><span class="pre">UV_PYTHON=3.12</span></code> for both commands.
 Each checkout or worktree has its own environment. No manual activation is required:
 <code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> executes commands in that checkout’s environment.</p>
 <p>To verify that the code works as expected, run:</p>
@@ -628,13 +628,13 @@ lockfile is not a runtime constraint for package users or compatibility tests.</
 <p>Latest, minimum, minimal-installation, and scikit-learn nightly CI environments resolve
 independently of <code class="code docutils literal notranslate"><span class="pre">uv.lock</span></code>. Use a separate environment and <code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span></code> to reproduce
 them; do not use project-mode <code class="code docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code>, which can restore locked dependencies.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span class="prompt1">uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.11<span class="w"> </span>.venv-compat</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span class="prompt1">uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span>.venv-compat</span>
 <span class="prompt1">uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span>.venv-compat<span class="w"> </span>.<span class="w"> </span>--group<span class="w"> </span>tests<span class="w"> </span>-r<span class="w"> </span>requirements-min.txt</span>
 <span class="prompt1">uv<span class="w"> </span>run<span class="w"> </span>--no-project<span class="w"> </span>--python<span class="w"> </span>.venv-compat<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-m<span class="w"> </span>narwhals<span class="w"> </span>./test/unit</span>
 </pre></div></div><p><code class="code docutils literal notranslate"><span class="pre">requirements-min.txt</span></code> pins all runtime requirements and selected development
-requirements. The minimum matrix uses Python 3.11, not newer Python versions whose
-wheels may require newer dependencies. Optional-backend compatibility bounds in that
-file are not claims about the oldest supported backend versions. Latest tests omit
+requirements. The minimum matrix uses Python 3.12 to install those pinned wheels.
+Optional-backend compatibility bounds in that file document compatibility with the
+pinned runtime. Latest tests omit
 <code class="code docutils literal notranslate"><span class="pre">-r</span> <span class="pre">requirements-min.txt</span></code>; minimal-installation tests install only Fairlearn,
 pytest, and pytest-cov, without the <code class="code docutils literal notranslate"><span class="pre">tests</span></code> group.</p>
 </section>
